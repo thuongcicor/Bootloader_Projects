@@ -1,0 +1,9 @@
+../Core/Src/main.c:65:5:__io_putchar	1
+../Core/Src/main.c:71:5:_write	1
+../Core/Src/main.c:80:6:ota_mem_set_total_size	1
+../Core/Src/main.c:85:5:ota_read_mem	2
+../Core/Src/main.c:102:5:main	8
+../Core/Src/main.c:204:6:SystemClock_Config	3
+../Core/Src/main.c:251:13:MX_USART2_UART_Init	2
+../Core/Src/main.c:284:13:MX_GPIO_Init	1
+../Core/Src/main.c:319:6:Error_Handler	1

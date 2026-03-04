@@ -1,0 +1,48 @@
+/*
+ * bl_ota.c
+ *
+ *  Created on: Jan 24, 2026
+ *      Author: ThuongNN
+ */
+
+#include <flash_layout.h>
+#include "main.h"
+#include "flash_operations.h"
+#include "bl_ota.h"
+
+#define OTA_FLAG_START		1
+#define OTA_FLAG_CLEAR		0
+#define APP_HEADER_SECTOR	FLASH_SECTOR_2  // Check Ref Manual to see the exact flash num
+
+uint32_t flash_buffer[5];
+
+uint32_t flash_read_ota_flag(void)
+{
+    __IO uint32_t *flash_ptr = (__IO uint32_t *)APP_HEADER_ADDR;
+    return flash_ptr[0];
+}
+
+int check_ota_request (void)
+{
+	flash_read_sector(APP_HEADER_ADDR, flash_buffer);
+	if (flash_buffer[0] == OTA_FLAG_START)
+		return 0;
+	else
+		return 1;
+}
+
+void clear_ota_flag(void)
+{
+    HAL_FLASH_Unlock();
+
+    flash_read_sector(APP_HEADER_ADDR, flash_buffer);
+
+    /* Update only first word */
+    flash_buffer[0] = OTA_FLAG_CLEAR;
+
+    flash_erase_sector(APP_HEADER_SECTOR);
+
+    flash_write_sector(APP_HEADER_ADDR, flash_buffer);
+
+    HAL_FLASH_Lock();
+}

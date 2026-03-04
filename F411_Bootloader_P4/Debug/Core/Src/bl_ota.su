@@ -1,0 +1,3 @@
+../Core/Src/bl_ota.c:19:10:flash_read_ota_flag	16	static
+../Core/Src/bl_ota.c:25:5:check_ota_request	8	static
+../Core/Src/bl_ota.c:34:6:clear_ota_flag	8	static

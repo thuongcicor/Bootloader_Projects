@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CONFIG>
+  <TApplication>
+    <MainForm MainForm_Position="poScreenCenter" AlgorithmChoiceRadioBox1_ItemIndex="8" AlgorithmChoiceRadioBox2_ItemIndex="8" AlgorithmChoiceRadioBox3_ItemIndex="8" AlgorithmChoiceRadioBox4_ItemIndex="8" AlgorithmChoiceRadioBox5_ItemIndex="8" AlgorithmChoiceRadioBox6_ItemIndex="8" AlgorithmChoiceRadioBox7_ItemIndex="8"/>
+  </TApplication>
+</CONFIG>
